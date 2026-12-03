@@ -119,7 +119,7 @@ try {
 <DashboardHeader/>
       <div className="form-container">
         {params.key == "add" ? <h3 className='m-3 '>Add New Recipe</h3>:<h3> update Recipe</h3>}
-        <form onSubmit={handleSubmit(onSubmit)} className='w-75 mx-auto '>
+        <form onSubmit={handleSubmit(onSubmit)} className='w-75 mx-auto py-3 '>
               <div className="input-group my-3">
             <input {...register("name" , {
               required:"name is required"
