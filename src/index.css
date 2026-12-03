@@ -235,7 +235,10 @@ thead{
 .action-item.danger:hover {
   background: #fff1f2;
 }
-
+a{
+ color: #343a40;
+  text-decoration: none;
+}
 .action-divider {
   height: 1px;
   margin: 0.35rem 0.25rem;
@@ -281,7 +284,9 @@ thead{
   
   color: gray;
 }
-
+.fa-heart {
+  color: #15c469;
+}
 
 /* Extra small devices */
 @media (max-width: 575px) {

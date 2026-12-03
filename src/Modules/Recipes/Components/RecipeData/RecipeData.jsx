@@ -10,8 +10,10 @@ import DashboardHeader from '../../../SharedComponents/Components/DashboardHeade
 export default function RecipeData() {
   let {register , formState:{errors} , handleSubmit , reset} =  useForm() ;
 
+
 const [categories, setCategories] = useState([]);
 const [recipe, setRecipe] = useState({});
+const [isLoading, setIsLoading] = useState(false);
 const [tags, setTags] = useState([]);
 async function getCategoryItems(){
   try {
@@ -60,23 +62,26 @@ async function appendFormData(data){
 }
    async function onSubmit(data){
 try {
-  console.log(data)
+  console.log("hello")
+  setIsLoading(true)
    const formData = await appendFormData(data)
    if(params.key!="add"){
    const response = await updateRecipe(formData , recipe.id)
    toast.success(response.data.message)
+    setIsLoading(false)
    navigate("/dashboard/recipes")
    }
    else{
        const response = await addRecipe(formData)
+        setIsLoading(false)
    toast.success(response.data.message)
    navigate("/dashboard/recipes")
    }
 
-  console.log(response)
+ 
   
 } catch (error) {
-  console.log(error)
+  toast.error(error.message)
 }
    }
   let navigate = useNavigate();
@@ -113,47 +118,52 @@ try {
     <div className="recipe-container">
 <DashboardHeader/>
       <div className="form-container">
-        {params.key == "add" ? <h3 className='m-3 '>Add New Recipe</h3>:<h3>update Recipe</h3>}
-        <form onSubmit={handleSubmit(onSubmit)} className='w-75 mx-auto p-4'>
+        {params.key == "add" ? <h3 className='m-3 '>Add New Recipe</h3>:<h3> update Recipe</h3>}
+        <form onSubmit={handleSubmit(onSubmit)} className='w-75 mx-auto '>
               <div className="input-group my-3">
             <input {...register("name" , {
               required:"name is required"
             })} type="text" className='form-control rounded rounded-2' placeholder='Recipe Name' />
           </div>
+          {errors.name ? <div className='alert alert-danger'>{errors.name.message}</div>:""}
               <div className="input-group my-3">
          <select  {...register("tagId" , {
               required:"tag is required"
             })} className='form-control'>
-               <option value="" disabled>Choose a tag...</option>
+            
      {tags?.map((tag)=> <option value={tag.id}>{tag.name}</option>)}
    
          </select>
           </div>
+           {errors.tagId ? <div className='alert alert-danger'>{errors.tagId.message}</div>:""}
           <div className="input-group my-3">
             <input {...register("price" , {
               required:"price is required"
             })} type="number" className='form-control' placeholder='price' />
           </div>
+          {errors.price ? <div className='alert alert-danger'>{errors.price.message}</div>:""}
           <div className="input-group my-3">
               <select  {...register("categoriesIds" , {
-              required:"name is required"
+              required:"category is required"
             })} className='form-control'>
-              <option value="" disabled>Choose a category...</option>
+                
        {categories?.map((category)=> <option value={category.id}>{category.name}</option>)}
          </select>
           </div>
+          {errors.categoriesIds ? <div className='alert alert-danger'>{errors.categoriesIds.message}</div>:""}
           <div className="input-group my-3">
             <textarea {...register("description" , {
               required:"description is required"
             })} className='form-control' placeholder='description'></textarea>
           </div>
+              {errors.description ? <div className='alert alert-danger'>{errors.description.message}</div>:""}
           <div className="input-group my-3">
            <input {...register("recipeImage")}   type="file" className='form-control' />
           </div>
      {recipe.imagePath?<img className='table-img my-2' src={`https://upskilling-egypt.com:3006/${recipe.imagePath}`} alt="" />:""}
 <div className="btns">
-  <button className='btn btn-outline-success mx-2'>Cancel</button>
-  <button className='btn btn-success'>Save</button>
+  <button onClick={()=>navigate("/dashboard/recipes")} className='btn btn-outline-success mx-2'>Cancel</button>
+ {isLoading? <button className='btn btn-success'><i className='fas fa-spinner fa-spin'></i> Saving</button>: <button type='submit' className='btn btn-success'>Save</button>}
 </div>
         </form>
       </div>
