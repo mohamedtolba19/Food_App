@@ -78,10 +78,8 @@ let {register , formState:{errors} , handleSubmit , getValues} =  useForm()
           <Modal.Body>
 
             <div className="change-password-container ">
-          <div className="logo-container text-center">
-                <img  src={passwordLogo} className=' w-50' alt="logo" />
-          </div>
-           <div className="info p-2">
+        
+           <div className="info ">
             <h3 className='m-0'>Change Your Password</h3>
             <span className='m-0 text-muted fs-6'>Enter your details below</span>
            </div>

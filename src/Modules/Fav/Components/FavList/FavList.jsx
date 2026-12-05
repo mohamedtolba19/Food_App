@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react'
 import { deleteFav, getFavs } from '../../../../api/modules/favs.js'
-import noData from "../../../../assets/images/recipe.jpg"
 import { toast } from 'react-toastify';
+import noData from "../../../../assets/images/no-data.png"
 import Button from 'react-bootstrap/Button';
 import Modal from 'react-bootstrap/Modal';
 import noDataModel from "../../../../assets/images/no-data.png"
@@ -20,6 +20,7 @@ export default function FavList() {
    setIsLoading(true)
      let response = await getFavs();
  setIsLoading(false)
+ console.log(response.data.data)
      setFavs(response.data.data)
   } catch (error) {
     console.log(error)
@@ -78,24 +79,45 @@ function showModel(fav){
       </Modal>
     </div>
         <div className="container">
-        {
-        !isLoading?<div className="row p-4">
-     {favs?.map((fav)=><div className='col-md-4 '>
+      
+        
+        <div className="row p-4">
+     {favs? <table class="table table-striped table-hover   ">
+       <thead className='table-light'>
+         <tr>
+           <th className='p-3' scope="col">Id</th>
+           <th className='p-3' scope="col">Name</th>
+           <th className='p-3' scope="col">Image</th>
+           <th className='p-3' scope="col">Price</th>
+           <th className='p-3' scope="col">Description</th>
+         
+           <th className='text-center' scope="col">Actions</th>
+         </tr>
+       </thead>
+       <tbody>
+      {favs?.map((item)=>   <tr>
+           <td>{item.id}</td>
+           <td >{item?.recipe.name}</td>
+    
+           <td>{item?.recipe?.imagePath?<img className='table-img' src={`https://upskilling-egypt.com:3006/${item.recipe.imagePath}`} alt="" />:
+           
+           
+           <img className='table-img' src={noData} alt="" />}</td>
+     
+           <td >{item.recipe.price}</td>
+           <td >{item.recipe.description.slice(0,15)}</td>
+           <td className='text-center' onClick={()=>showModel(item)} ><i className='fas  fa-heart main-color'></i></td>
+           
+           
+      
+           
+         </tr>)}
+     
+       </tbody>
+     </table>:""} 
             
-<div className='position-relative'>
-  <i onClick={()=>showModel(fav)} className='fas fa-heart  position-absolute top-0 end-0 p-1 m-1 fs-4'></i>
-  {fav.recipe.imagePath?<img className='img-fluid rounded rounded-3' src={`https://upskilling-egypt.com:3006/${fav.recipe.imagePath}`} alt="" />:<img className='img-fluid rounded rounded-3' src={noData} alt="" />}
-  <h6>{fav.recipe.name}</h6>
-  <p>{fav.recipe.description}</p>
-</div>
-
-           </div>)} 
-            
-          </div>:<div className='d-flex p-5 fs-1 main-color  w-100 justify-content-center align-items-center'>
-            <div className="spinner-container">
-              <i className='fas fa-spin fa-spinner'></i> 
-            </div>
-            </div>}
+      
+        </div>
         </div>
       </div>
     </div>
