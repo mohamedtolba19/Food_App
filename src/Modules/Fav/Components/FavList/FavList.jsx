@@ -20,10 +20,10 @@ export default function FavList() {
    setIsLoading(true)
      let response = await getFavs();
  setIsLoading(false)
- console.log(response.data.data)
+
      setFavs(response.data.data)
   } catch (error) {
-    console.log(error)
+    toast.error(error.message)
   }
     
   }
@@ -37,13 +37,13 @@ export default function FavList() {
      getFavourites()
      setShow(false)
   } catch (error) {
-    console.log(error)
+    toast.error(error.message)
   }
     
   }
 
 function showModel(fav){
-  console.log(fav)
+  
   setItem(fav)
   setShow(true)
 }
@@ -82,7 +82,7 @@ function showModel(fav){
       
         
         <div className="row p-4">
-     {favs? <table class="table table-striped table-hover   ">
+     {favs? <table className="table table-striped table-hover   ">
        <thead className='table-light'>
          <tr>
            <th className='p-3' scope="col">Id</th>
@@ -95,7 +95,7 @@ function showModel(fav){
          </tr>
        </thead>
        <tbody>
-      {favs?.map((item)=>   <tr>
+      {favs?.map((item)=> <tr key={item.id}>
            <td>{item.id}</td>
            <td >{item?.recipe.name}</td>
     

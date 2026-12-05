@@ -34,11 +34,11 @@ async function getList(pageNumber = page, currentFilters = appliedFilters) {
   try {
 
     const response = await getRecipes({ ...currentFilters, pageSize, pageNumber });
-    console.log(response)
+   
     setList(response.data.data);
     setNumberOfTotalPages(response.data.totalNumberOfPages);
   } catch (error) {
-    console.log(error);
+    toast.error(error.message);
   }
 }
 function handleChange(e) {
@@ -64,17 +64,17 @@ useEffect(() => {
 }, [page]);
 
 useEffect(() => {
-  console.log("hello")
+ 
   getList(page, appliedFilters);
 }, [page, appliedFilters]);
 
 async function getCategoryItems(pageNumber= 1, pageSize=50){
   try {
     const response =  await getCategories(pageNumber= 1, pageSize=50 )
-    console.log("categpories",response.data)
+   
     setCategories(response.data.data)
   } catch (error) {
-    console.log(error)
+    toast.error(error.message)
   }
 
 
@@ -82,10 +82,10 @@ async function getCategoryItems(pageNumber= 1, pageSize=50){
 async function getTagItems(){
   try {
     const response =  await getTags()
-    console.log(response.data)
+   
     setTags(response.data)
   } catch (error) {
-    console.log(error)
+   toast.error(error.message)
   }
 
 
@@ -103,7 +103,7 @@ async function deleteItem(id){
     getList()
      toast.success(`successfully deleted ${item?.name}`)
   } catch (error) {
-    console.log(error)
+    toast.error(error.message)
   }
 
 
@@ -163,14 +163,14 @@ let navigate = useNavigate();
     <select className="form-select" name="tagId"
             value={filters.tagId} onChange={handleChange}>
               <option value="">any tag</option>
-    {tags?.map((tag)=> <option value={tag.id}>{tag.name}</option>)}
+    {tags?.map((tag)=> <option key={tag.id} value={tag.id}>{tag.name}</option>)}
     </select>
   </div>
   <div className="col-md-2">
     <select className="form-select" name="categoryId"
             value={filters.categoryId} onChange={handleChange}>
                <option value="">any category</option>
-    {categories?.map((category)=> <option value={category.id}>{category.name}</option>)}
+    {categories?.map((category)=> <option key={category.id} value={category.id}>{category.name}</option>)}
     </select>
   </div>
   <div className="col-md-1 d-flex gap-2">
@@ -178,7 +178,7 @@ let navigate = useNavigate();
     <button type="button" className="btn btn-outline-secondary" onClick={handleReset}>Reset</button>
   </div>
 </form>
- <table class="table table-striped table-hover   ">
+ <table className="table table-striped table-hover   ">
   <thead className='table-light'>
     <tr>
       <th className='p-3' scope="col">Id</th>
@@ -192,7 +192,7 @@ let navigate = useNavigate();
     </tr>
   </thead>
   <tbody>
- {list?.map((item)=>   <tr>
+ {list?.map((item)=><tr key={item.id}>
       <td>{item.id}</td>
       <td >{item?.name}</td>
 

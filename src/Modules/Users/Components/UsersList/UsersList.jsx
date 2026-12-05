@@ -31,7 +31,7 @@ export default function UsersList() {
       setList(response.data.data);
       setNumberOfTotalPages(response.data.totalNumberOfPages);
     } catch (error) {
-      console.log(error);
+      toast.error(error.message);
     }
   }
 

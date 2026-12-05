@@ -27,9 +27,9 @@ const [isLoading, setIsLoading] = useState(false)
   }
   return (
      <td className='position-relative'>
-        <i onClick={toggleClick} class="fa-solid fa-ellipsis"></i>
+        <i onClick={toggleClick} className="fa-solid fa-ellipsis"></i>
    <div className={`bg-white action-cell d-flex  align-items-center rounded rounded-3 position-absolute top-0 end-0 z-3 py-2  ${isClicked == true?"d-block" :"d-none"}`  }>
-    <i  onClick={toggleClick} class="fa-regular fa-circle-xmark main-color position-absolute top-0 end-0 px-4 py-2"></i>
+    <i  onClick={toggleClick} className="fa-regular fa-circle-xmark main-color position-absolute top-0 end-0 px-4 py-2"></i>
 {loginData.userGroup == "SuperAdmin" ?   <div className='ps-3'>
     
    
